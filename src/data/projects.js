@@ -51,6 +51,18 @@ export const projects = [
     accent: "from-purple-600 to-indigo-600",
   },
   {
+    id: "nexo-radar",
+    title: "Sistema NeXo Radar",
+    category: "Sistema de Gestión en Tiempo Real / Monitoreo de Seguridad",
+    description:
+      "Plataforma integral diseñada para el monitoreo y atención de alertas de seguridad en tiempo real. Permite a los comercios o nodos enviar señales de emergencia que son visualizadas de forma instantánea en un mapa interactivo por el equipo de colaboradores. Cuenta con actualización en vivo mediante WebSockets, geolocalización, control de estados (nueva, en revisión, resuelta), paneles de métricas (dashboards) e integración directa con WhatsApp para notificar el cierre exitoso de cada requerimiento.",
+    tags: ["React", "Node.js", "Express", "PostgreSQL", "Socket.IO", "Leaflet", "CSS Nativo"],
+    link: "https://nexo-radar.vercel.app/",
+    domain: "nexo-radar.vercel.app",
+    image: screenshotUrl("https://nexo-radar.vercel.app/"),
+    accent: "from-slate-700 to-emerald-500",
+  },
+  {
     id: "tu-negocio",
     title: "Tu negocio aquí",
     category: "Tu próximo proyecto",
