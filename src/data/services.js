@@ -1,0 +1,75 @@
+// Servicios de software de NeXo (sección horizontal).
+// `visual` elige la ilustración del panel (ver components/services/ServiceVisuals.jsx).
+// `size` controla el ancho del panel en el recorrido horizontal de escritorio.
+// `short` es el nombre corto (footer, índice).
+
+export const services = [
+  {
+    id: "servicio-software",
+    short: "Sistemas a medida",
+    visual: "dashboard",
+    size: "xl",
+    kicker: "Desarrollo de software",
+    title: "Sistemas a medida",
+    lead: "Sistemas personalizados adaptados a las necesidades de cada negocio.",
+    text: "Agendas, inventarios, clientes y reportes: software hecho exactamente para cómo funciona tu negocio.",
+    points: ["Agendas y reservas", "Inventario, pedidos y caja", "Clientes, nómina y reportes", "Monitoreo en tiempo real"],
+    proof: true,
+  },
+  {
+    id: "servicio-web",
+    short: "Páginas web",
+    visual: "web",
+    size: "lg",
+    kicker: "Desarrollo web",
+    title: "Páginas web",
+    lead: "Páginas web, plataformas, tiendas y experiencias digitales.",
+    text: "Sitios modernos, rápidos y responsivos que representan tu marca y convierten visitantes en clientes.",
+    points: ["Diseño adaptado a celular", "Tiendas y catálogos", "Contacto directo por WhatsApp"],
+  },
+  {
+    id: "servicio-automatizaciones",
+    short: "Automatizaciones",
+    visual: "flow",
+    size: "md",
+    kicker: "Automatizaciones",
+    title: "Procesos que trabajan solos",
+    lead: "Automatización de procesos repetitivos y flujos de trabajo.",
+    text: "Eliminamos el trabajo repetitivo conectando tus herramientas.",
+    points: ["Recordatorios y avisos automáticos", "Reportes que se generan solos"],
+  },
+  {
+    id: "servicio-integraciones",
+    short: "Integraciones",
+    visual: "hub",
+    size: "md",
+    kicker: "Integraciones",
+    title: "Tus herramientas, conectadas",
+    lead: "Conexión de herramientas, servicios y plataformas.",
+    text: "Pagos, WhatsApp, correo y APIs, todo trabajando en conjunto.",
+    points: ["Pagos en línea", "WhatsApp y correo", "APIs de terceros"],
+  },
+  {
+    id: "servicio-uxui",
+    short: "Diseño UI/UX",
+    visual: "ux",
+    size: "lg",
+    kicker: "Diseño UI/UX",
+    title: "Interfaces que se entienden solas",
+    lead: "Experiencias digitales intuitivas, funcionales y visualmente atractivas.",
+    text: "Interfaces limpias e intuitivas, pensadas para tus usuarios.",
+    points: ["Prototipos antes de programar", "Pantallas claras para tu equipo"],
+  },
+  {
+    id: "servicio-soporte",
+    short: "Soporte continuo",
+    visual: "monitor",
+    size: "md",
+    kicker: "Soporte continuo",
+    // ­ = guion opcional: solo aparece si la palabra no cabe (pantallas muy angostas)
+    title: "Acompaña­miento después de entregar",
+    lead: "Mantenimiento, optimización y acompañamiento.",
+    text: "Actualizaciones, mejoras y acompañamiento después de entregar.",
+    points: ["Mejoras y actualizaciones", "Copias de seguridad", "Atención por WhatsApp"],
+  },
+]

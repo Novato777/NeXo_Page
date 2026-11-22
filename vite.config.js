@@ -6,14 +6,12 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   build: {
-    chunkSizeWarningLimit: 700, // three.js es grande a propósito (chunk aparte/diferido)
     rollupOptions: {
       output: {
-        // Separa librerías pesadas en chunks propios (mejor caché y carga)
+        // Separa librerías en chunks propios (mejor caché entre despliegues)
         manualChunks: {
-          three: ["three", "postprocessing"],
           gsap: ["gsap"],
-          vendor: ["react", "react-dom", "lenis"],
+          vendor: ["react", "react-dom", "react-router-dom", "lenis"],
         },
       },
     },

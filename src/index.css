@@ -1,127 +1,159 @@
 @import "tailwindcss";
 
-/* ===== Paleta de marca NeXo ===== */
-@theme {
-  --color-nexo-bg: #060912;        /* fondo grafito / azul noche */
-  --color-nexo-bg2: #0a0f1e;       /* fondo secundario */
-  --color-nexo-panel: #0e1426;     /* cards / paneles */
-  --color-nexo-border: #1c2740;    /* bordes sutiles */
-  --color-nexo-blue: #3b82f6;      /* azul eléctrico */
-  --color-nexo-cyan: #22d3ee;      /* cian acento */
-  --color-nexo-indigo: #4f46e5;    /* indigo — profundidad */
-  --color-nexo-sky: #38bdf8;       /* sky — derivado claro */
-  --color-nexo-amber: #f59e0b;     /* ámbar — complementario del azul */
-  --color-nexo-navy: #0b1224;      /* navy suave — finales / CTA oscuro */
-  --color-nexo-lime: #a3e635;      /* lima — acento de NeXo Drop (tienda) */
-  --color-nexo-green: #22c55e;     /* verde — acento de NeXo Drop (tienda) */
-  --color-nexo-text: #e8eefc;      /* texto principal */
-  --color-nexo-muted: #94a3b8;     /* texto secundario */
+/* =====================================================================
+   NeXo · "Sistema conectado"
+   Todo sale de la marca: nodos, trazos de circuito y señales que viajan
+   hacia el núcleo (la X). Fondos oscuros con luz azul/cian, una franja
+   clara a mitad de página y un cierre oscuro.
+   ===================================================================== */
 
-  --font-sans: "Poppins", "Montserrat", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", "Poppins", ui-sans-serif, system-ui, sans-serif;
+@theme {
+  /* ----- Legado: tienda / landings de producto (deshabilitadas) ----- */
+  --color-nexo-bg: #060912;
+  --color-nexo-bg2: #0a0f1e;
+  --color-nexo-panel: #0e1426;
+  --color-nexo-border: #1c2740;
+  --color-nexo-blue: #3b82f6;
+  --color-nexo-cyan: #22d3ee;
+  --color-nexo-indigo: #4f46e5;
+  --color-nexo-sky: #38bdf8;
+  --color-nexo-amber: #f59e0b;
+  --color-nexo-navy: #0b1224;
+  --color-nexo-lime: #a3e635;
+  --color-nexo-green: #22c55e;
+  --color-nexo-text: #e8eefc;
+  --color-nexo-muted: #94a3b8;
+
+  /* ----- Superficies oscuras ----- */
+  --color-void: #05070d;       /* Hero, contacto, footer */
+  --color-night: #080d18;      /* servicios */
+  --color-deep: #0b1220;       /* diagnóstico */
+  --color-graphite: #101827;   /* paneles */
+  --color-steel: #182438;      /* superficies elevadas */
+  --color-rim: #1e2a40;        /* bordes sólidos */
+
+  /* ----- Texto sobre oscuro ----- */
+  --color-snow: #f1f5f9;       /* principal */
+  --color-haze: #a9b6ca;       /* secundario (9.8:1 sobre void) */
+  --color-dim: #7d8ba3;        /* terciario (≥4.5:1 sobre void/night/graphite) */
+
+  /* ----- Luz de marca ----- */
+  --color-electric: #2563eb;   /* botones (texto blanco 5.2:1) */
+  --color-volt: #3b82f6;       /* acentos de texto sobre oscuro */
+  --color-azure: #38bdf8;
+  --color-signal: #67e8f9;     /* señales, foco */
+  --color-iris: #7c5cff;       /* solo luz ambiental */
+
+  /* ----- Superficies claras ----- */
+  --color-porcelain: #eef2f7;
+  --color-cloud: #f7f9fc;
+  --color-ink: #0a1020;
+  --color-ink-soft: #44516a;   /* 7.1:1 sobre porcelain */
+  --color-line: #d5dce8;
+
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+/* ===================================================================== */
+/* Base                                                                  */
+/* ===================================================================== */
 
 html {
-  scroll-behavior: smooth;
+  background: var(--color-void);
+  color-scheme: dark;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(103, 232, 249, 0.14);
 }
 
-/* Evita el scroll horizontal en móvil que provocan los efectos decorativos
-   (glows de fondo, spotlight de 800px, etc.) y que hacía que TODAS las
-   secciones se vieran "cortadas a la derecha".
-   Usamos `clip` y no `hidden` a propósito: `hidden` crea un contenedor de
-   scroll y rompería el `position: sticky` del fondo Hyperspeed. */
+/* `clip` y no `hidden`: `hidden` crearía un contenedor de scroll y rompería
+   los elementos `sticky` del showcase. */
 html,
 body {
   overflow-x: clip;
 }
 
 body {
-  background-color: #ffffff;
-  color: #0f172a; /* slate-900 */
+  background: var(--color-void);
+  color: var(--color-snow);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Texto con degradado azul -> cian (como el logo). Tonos legibles sobre claro. */
+::selection {
+  background: rgba(56, 189, 248, 0.32);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+}
+
+.on-light {
+  color-scheme: light;
+}
+.on-light :focus-visible {
+  outline-color: var(--color-electric);
+}
+.on-light ::selection {
+  background: rgba(37, 99, 235, 0.2);
+  color: var(--color-ink);
+}
+
+/* Destino de anclas: deja espacio para la barra superior. */
+[id] {
+  scroll-margin-top: 88px;
+}
+/* Al navegar, el foco pasa a la sección de destino (lectores de pantalla);
+   no es un control, así que no lleva contorno. */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* Una palabra larga nunca se sale de su caja (pantallas angostas). */
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
+}
+
+/* Encabezados de sección centrados en celular y tablet; en escritorio
+   vuelven a la composición editorial alineada a la izquierda. */
+@media (max-width: 1023.98px) {
+  .head-center {
+    text-align: center;
+  }
+  .head-center > :where(h1, h2, h3, p, ul, ol, div) {
+    margin-inline: auto;
+  }
+  .head-center .t-kicker::after {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    background: linear-gradient(90deg, currentColor, transparent);
+  }
+}
+
+/* ===================================================================== */
+/* Legado (tienda)                                                       */
+/* ===================================================================== */
+
 .text-gradient {
-  background: linear-gradient(135deg, #2563eb 0%, #0891b2 100%);
+  background: linear-gradient(135deg, #3b82f6 0%, #22d3ee 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-
-/* Texto con degradado lima -> verde (mundo NeXo Drop / tienda) */
 .text-gradient-lime {
   background: linear-gradient(135deg, #a3e635 0%, #22c55e 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-
-/* Resplandor suave para acentos */
-.glow {
-  box-shadow: 0 0 40px -10px rgba(34, 211, 238, 0.45);
-}
-
-/* ===== Fondos de marca reutilizables ===== */
-
-/* Malla de color suave (mezcla indigo/azul/cian, muy sutil sobre claro) */
-.bg-mesh {
-  background-image:
-    radial-gradient(48% 45% at 12% 8%, rgba(79, 70, 229, 0.12), transparent 62%),
-    radial-gradient(46% 42% at 88% 12%, rgba(34, 211, 238, 0.14), transparent 60%),
-    radial-gradient(55% 55% at 50% 108%, rgba(59, 130, 246, 0.12), transparent 60%);
-}
-
-/* Cuadrícula de puntos sutil */
-.bg-dots {
-  background-image: radial-gradient(rgba(100, 116, 139, 0.28) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-
-/* Cuadrícula de líneas sutil */
-.bg-grid {
-  background-image:
-    linear-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
-  background-size: 54px 54px;
-}
-
-/* Degradado de texto extendido: indigo -> azul -> cian */
-.text-gradient-lg {
-  background: linear-gradient(120deg, #4f46e5 0%, #2563eb 45%, #06b6d4 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Borde con degradado (marco de card distintivo) */
-.gradient-ring {
-  position: relative;
-  background:
-    linear-gradient(#ffffff, #ffffff) padding-box,
-    linear-gradient(135deg, rgba(79, 70, 229, 0.35), rgba(34, 211, 238, 0.35)) border-box;
-  border: 1px solid transparent;
-}
-
-/* Resplandor detrás del wordmark gigante del Hero */
-.brand-glow {
-  filter: blur(46px);
-  background:
-    radial-gradient(closest-side, rgba(79, 70, 229, 0.35), transparent),
-    radial-gradient(closest-side, rgba(34, 211, 238, 0.30), transparent);
-}
-
-/* Flotación lenta para elementos decorativos */
-@keyframes nexo-float-slow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-.animate-float-slow {
-  animation: nexo-float-slow 6s ease-in-out infinite;
-}
-
-/* Ocultar la barra de scroll (carrusel) */
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -130,104 +162,797 @@ body {
   display: none;
 }
 
-/* ===== Borde con glow animado (panel de contacto) ===== */
-@property --nexo-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-@keyframes nexo-spin {
-  to {
-    --nexo-angle: 360deg;
+/* ===================================================================== */
+/* Componentes (sobrescribibles con utilidades de Tailwind)              */
+/* ===================================================================== */
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  @media (min-width: 640px) {
+    .wrap {
+      padding-inline: 32px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .wrap {
+      padding-inline: 48px;
+    }
+  }
+
+  /* ----- Tipografía: Archivo expandido para titulares ----- */
+  .t-display {
+    font-size: clamp(2.7rem, 1.1rem + 5.4vw, 6.1rem);
+    font-stretch: 116%;
+    font-weight: 760;
+    letter-spacing: -0.038em;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+  .t-h2 {
+    font-size: clamp(2.05rem, 1.25rem + 2.8vw, 3.9rem);
+    font-stretch: 112%;
+    font-weight: 730;
+    letter-spacing: -0.032em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  .t-h3 {
+    font-size: clamp(1.55rem, 1.15rem + 1.3vw, 2.4rem);
+    font-stretch: 110%;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+  .t-lead {
+    font-size: clamp(1.05rem, 0.98rem + 0.32vw, 1.22rem);
+    line-height: 1.62;
+    text-wrap: pretty;
+  }
+  /* El "kicker" es un tramo de circuito con nodo, no una etiqueta en mayúsculas. */
+  .t-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.005em;
+  }
+  .t-kicker::before {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, currentColor);
+  }
+  .t-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ----- Botones ----- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0.7rem 1.35rem;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.15;
+    text-align: center;
+    text-wrap: balance;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.3s ease,
+      transform 0.2s ease;
+  }
+  @media (min-width: 640px) {
+    .btn {
+      padding-inline: 1.6rem;
+    }
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-primary {
+    background: var(--color-electric);
+    color: #fff;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 12px 32px -12px rgba(37, 99, 235, 0.85);
+  }
+  .btn-primary:hover {
+    background: #1d4ed8;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 16px 44px -12px rgba(56, 189, 248, 0.75);
+  }
+  .btn-ghost {
+    color: var(--color-snow);
+    border: 1px solid rgba(148, 178, 230, 0.26);
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .btn-ghost:hover {
+    border-color: rgba(103, 232, 249, 0.55);
+    background: rgba(103, 232, 249, 0.07);
+  }
+  .btn-ink {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .btn-ink:hover {
+    background: #1b2438;
+  }
+
+  /* ----- Superficies ----- */
+  .panel {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0) 30%),
+      var(--color-graphite);
+    border: 1px solid rgba(148, 178, 230, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  .hairline {
+    border-color: rgba(148, 178, 230, 0.12);
+  }
+
+  /* Chip de cristal oscuro (nodos del núcleo, etiquetas sobre fondos) */
+  .glass {
+    background: rgba(13, 20, 36, 0.74);
+    border: 1px solid rgba(148, 178, 230, 0.16);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 18px 40px -20px rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
   }
 }
-.contact-glow {
+
+/* Borde luminoso (solo en piezas clave: núcleo, diagnóstico, contacto) */
+.lum {
   position: relative;
-  border: 1.5px solid transparent;
-  border-radius: 1.75rem;
-  background:
-    linear-gradient(var(--color-nexo-panel), var(--color-nexo-bg2)) padding-box,
-    conic-gradient(
-        from var(--nexo-angle),
-        #1c2740 0deg,
-        #22d3ee 55deg,
-        #3b82f6 105deg,
-        #1c2740 180deg,
-        #1c2740 360deg
-      )
-      border-box;
-  animation: nexo-spin 6s linear infinite;
-  box-shadow: 0 0 90px -30px rgba(34, 211, 238, 0.4);
+  isolation: isolate;
 }
-@media (prefers-reduced-motion: reduce) {
-  .contact-glow {
-    animation: none;
-  }
-}
-
-/* ===== Carrusel de logos (monocromo → blanco al hover) ===== */
-.tech-loop {
-  color: #7c899e;
-}
-.tech-loop .logoloop__node {
-  transition: color 0.3s ease;
-}
-.tech-loop .logoloop__item:hover .logoloop__node {
-  color: #ffffff;
-}
-
-/* ===== Animaciones del Hero ===== */
-@keyframes nexo-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
-.animate-float {
-  animation: nexo-float 4.5s ease-in-out infinite;
-}
-
-@keyframes nexo-fade-up {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.animate-fade-up {
-  animation: nexo-fade-up 0.9s ease-out both;
-}
-
-/* ===== Escenario Hero + Servicios con fondo Hyperspeed ===== */
-.top-stage {
-  position: relative;
-  z-index: 0;
-}
-
-/* El contenido (Hero, Servicios) va por encima del fondo */
-.top-stage > section {
-  position: relative;
-  z-index: 1;
-}
-
-/* Capa del fondo: fija mientras se hace scroll, desaparece al terminar Servicios.
-   El margin-bottom negativo evita que ocupe espacio en el flujo, así el Hero
-   (NeXo) queda ENCIMA del fondo y no empujado hacia abajo. */
-.hyperspeed-layer {
-  position: sticky;
-  top: 0;
-  left: 0;
-  height: 100vh;
-  width: 100%;
-  margin-bottom: -100vh;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-  /* el blur se aplica por JS según el scroll */
-  transition: filter 0.15s linear;
-}
-
-/* Fundido inferior para mezclar con la sección siguiente */
-.hyperspeed-fade {
+.lum::before {
+  content: "";
   position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: 35%;
-  background: linear-gradient(to bottom, transparent, var(--color-nexo-bg));
+  inset: 0;
+  z-index: 2;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(103, 232, 249, 0.6),
+    rgba(37, 99, 235, 0.2) 28%,
+    rgba(148, 178, 230, 0.06) 55%,
+    rgba(124, 92, 255, 0.4)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
   pointer-events: none;
+}
+
+/* Textura de grano muy sutil */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Rejilla de puntos (diagnóstico) */
+.dot-grid {
+  background-image: radial-gradient(rgba(148, 178, 230, 0.16) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Piso en perspectiva del Hero */
+.grid-floor {
+  position: absolute;
+  inset-inline: -30%;
+  bottom: -6%;
+  height: 52%;
+  background-image:
+    linear-gradient(rgba(103, 161, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(103, 161, 255, 0.14) 1px, transparent 1px);
+  background-size: 72px 72px;
+  transform: perspective(620px) rotateX(64deg);
+  transform-origin: 50% 0%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 35%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 35%, #000 55%, transparent 100%);
+}
+
+/* Hojas: cada bloque claro u oscuro sube sobre el anterior */
+.sheet {
+  position: relative;
+  z-index: 2;
+  margin-top: -2.25rem;
+  border-radius: 2.25rem 2.25rem 0 0;
+  box-shadow: 0 -40px 80px -40px rgba(0, 0, 0, 0.55);
+}
+@media (min-width: 1024px) {
+  .sheet {
+    margin-top: -3.5rem;
+    border-radius: 3.5rem 3.5rem 0 0;
+  }
+}
+
+/* Menú móvil: se abre en círculo desde el botón */
+.mobile-menu {
+  clip-path: circle(0px at calc(100% - 46px) 40px);
+  transition: clip-path 0.6s var(--ease-out-expo);
+}
+.mobile-menu[data-state="open"] {
+  clip-path: circle(150% at calc(100% - 46px) 40px);
+}
+.mobile-menu[data-state="closing"] {
+  transition-duration: 0.42s;
+}
+.mobile-menu .menu-item {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.45s ease,
+    transform 0.6s var(--ease-out-expo);
+  transition-delay: calc(140ms + var(--i, 0) * 45ms);
+}
+.mobile-menu[data-state="open"] .menu-item {
+  opacity: 1;
+  transform: none;
+}
+.mobile-menu[data-state="closing"] .menu-item {
+  transition-delay: 0ms;
+}
+
+/* ===================================================================== */
+/* Núcleo NeXo (Hero)                                                    */
+/* ===================================================================== */
+
+@keyframes signal-run {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes spin-rev {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.core {
+  --px: 0;
+  --py: 0;
+}
+.core-layer-back {
+  transform: translate3d(calc(var(--px) * -10px), calc(var(--py) * -10px), 0);
+}
+.core-layer-front {
+  transform: translate3d(calc(var(--px) * 9px), calc(var(--py) * 9px), 0);
+}
+.core .spin-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 90s linear infinite;
+}
+.core .spin-rev {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin-rev 140s linear infinite;
+}
+.core .trace-signal {
+  stroke-dasharray: 7 93;
+  stroke-dashoffset: 100;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.core.is-live .trace-signal {
+  opacity: 0.9;
+  animation: signal-run var(--dur, 2.8s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+.core.is-live .trace-signal.is-hot {
+  stroke-width: 3.2;
+  opacity: 1;
+  --dur: 1.4s;
+}
+.core .glow-breathe {
+  animation: breathe 4.5s ease-in-out infinite;
+}
+.core.is-paused *,
+.core.is-offscreen * {
+  animation-play-state: paused !important;
+}
+
+.core.is-live .event-in {
+  animation: rise-in 0.55s var(--ease-out-expo) both;
+}
+
+/* Nodo de módulo (chip HTML sobre el SVG) */
+.core-node {
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    color 0.35s ease;
+}
+.core-node.is-hot {
+  border-color: rgba(103, 232, 249, 0.6);
+  box-shadow:
+    0 0 0 4px rgba(103, 232, 249, 0.08),
+    0 0 36px -6px rgba(56, 189, 248, 0.65);
+  color: #fff;
+}
+
+/* ===================================================================== */
+/* Servicios: recorrido horizontal en escritorio                         */
+/* Mismo media query que HZ_QUERY en src/lib/scroll.js                   */
+/* ===================================================================== */
+
+.svc-row {
+  position: relative;
+}
+.svc-hud,
+.svc-bus {
+  display: none;
+}
+
+/* Móvil y tablet: carrusel táctil con snap. Todas las tarjetas miden lo
+   mismo (la pista las estira) para que sus bordes queden alineados. */
+.svc-track {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 20px;
+  padding-inline: 20px;
+  padding-bottom: 6px;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.svc-track::-webkit-scrollbar {
+  display: none;
+}
+/* El contorno de foco va por dentro: la pista ocupa todo el ancho de la pantalla */
+.svc-track:focus-visible {
+  outline-offset: -2px;
+  border-radius: 26px;
+}
+.svc-panel {
+  /* Deja ver el borde de la siguiente tarjeta (~38 px) como pista */
+  flex: 0 0 calc(100% - 28px);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  min-width: 0;
+}
+@media (min-width: 640px) {
+  .svc-track {
+    gap: 16px;
+    scroll-padding-inline: 32px;
+    padding-inline: 32px;
+  }
+  .svc-panel {
+    flex-basis: min(60%, 460px);
+  }
+}
+
+/* Escritorio sin recorrido horizontal (movimiento reducido o pantalla baja) */
+@media (min-width: 1024px) {
+  .svc-track {
+    flex-direction: column;
+    gap: 24px;
+    overflow: visible;
+    padding-inline: 48px;
+    max-width: 1320px;
+    margin-inline: auto;
+  }
+  .svc-panel {
+    flex: none;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .svc {
+    height: 100svh;
+    overflow: clip;
+    padding-block: 0;
+  }
+  .svc-row {
+    display: flex;
+    width: max-content;
+    height: 100%;
+    will-change: transform;
+  }
+  .svc-intro,
+  .svc-outro {
+    flex-shrink: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0;
+    padding-top: 72px;
+    padding-bottom: 96px;
+  }
+  .svc-intro {
+    width: min(44vw, 680px);
+    padding-left: max(48px, calc((100vw - 1320px) / 2 + 48px));
+    padding-right: 4vw;
+  }
+  .svc-outro {
+    width: min(48vw, 760px);
+    padding-inline: 5vw 8vw;
+  }
+  .svc-track {
+    flex-direction: row;
+    gap: 0;
+    height: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .svc-panel {
+    flex: 0 0 auto;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 88px 3.2vw 104px;
+  }
+  .svc-panel--xl {
+    width: min(92vw, 1580px);
+  }
+  .svc-panel--lg {
+    width: min(80vw, 1340px);
+  }
+  .svc-panel--md {
+    width: clamp(760px, 68vw, 1120px);
+  }
+  .svc-visual {
+    height: min(calc(100svh - 280px), 560px);
+  }
+  .svc-visual--auto {
+    height: auto;
+  }
+  .svc-hud {
+    display: flex;
+  }
+  .svc-bus,
+  .svc-bus-node {
+    display: block;
+  }
+}
+.svc-bus-node.is-on {
+  background: var(--color-signal);
+  border-color: var(--color-signal);
+  box-shadow: 0 0 16px 2px rgba(103, 232, 249, 0.65);
+}
+
+/* ===================================================================== */
+/* Ilustraciones de servicios                                            */
+/* ===================================================================== */
+
+@keyframes grow-y {
+  from {
+    transform: scaleY(0.08);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes node-flash {
+  0%,
+  18%,
+  100% {
+    border-color: rgba(148, 178, 230, 0.16);
+    box-shadow: none;
+  }
+  6%,
+  12% {
+    border-color: rgba(103, 232, 249, 0.75);
+    box-shadow: 0 0 28px -6px rgba(56, 189, 248, 0.7);
+  }
+}
+@keyframes beat {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -200;
+  }
+}
+@keyframes ping-dot {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  80%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.viz .bar {
+  transform-origin: bottom;
+  transform: scaleY(0.08);
+}
+.viz .row-in {
+  opacity: 0;
+}
+.viz.is-live .bar {
+  animation: grow-y 1s var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 150ms);
+}
+.viz.is-live .row-in {
+  animation: rise-in 0.7s var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 300ms);
+}
+/* Señal que recorre una línea una vez por ciclo (patrón más largo que la línea:
+   con offset 10 queda oculta, con 110 aparece al inicio). */
+@keyframes flow-run {
+  0% {
+    stroke-dashoffset: 110;
+  }
+  25%,
+  100% {
+    stroke-dashoffset: 10;
+  }
+}
+.viz .flow-signal {
+  stroke-dasharray: 10 100;
+  stroke-dashoffset: 10;
+}
+.viz.is-live .flow-signal {
+  animation: flow-run 3.2s linear 1;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Conectores del flujo de automatización: un punto de luz viaja entre pasos */
+@keyframes flow-y {
+  0% {
+    top: 0%;
+    opacity: 1;
+  }
+  25% {
+    top: 100%;
+    opacity: 1;
+  }
+  26%,
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+@keyframes flow-x {
+  0% {
+    left: 0%;
+    opacity: 1;
+  }
+  25% {
+    left: 100%;
+    opacity: 1;
+  }
+  26%,
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+.flow-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px;
+  border-radius: 999px;
+  background: var(--color-signal);
+  box-shadow: 0 0 12px 2px rgba(103, 232, 249, 0.7);
+  opacity: 0;
+}
+.viz.is-live .flow-link::after {
+  animation: flow-y 3.2s linear 1;
+  animation-delay: var(--delay, 0s);
+}
+@container (min-width: 36rem) {
+  .flow-link::after {
+    top: 50%;
+    left: 0;
+  }
+  .viz.is-live .flow-link::after {
+    animation-name: flow-x;
+  }
+}
+.viz.is-live .flow-node {
+  animation: node-flash 3.2s linear 1;
+  animation-delay: var(--delay, 0s);
+}
+.viz.is-live .beat-line {
+  animation: beat 2.4s linear 2;
+}
+.viz .ping {
+  position: relative;
+}
+.viz .ping::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0;
+}
+.viz.is-live .ping::after {
+  animation: ping-dot 1.8s ease-out 2;
+}
+
+/* Diseño UI/UX: del boceto al diseño final */
+.ux-final {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.6s var(--ease-out-expo) 0.2s;
+}
+.ux-scan {
+  left: 0%;
+  opacity: 0;
+  transition:
+    left 1.6s var(--ease-out-expo) 0.2s,
+    opacity 0.4s ease;
+}
+.viz.is-live .ux-final {
+  clip-path: inset(0 0 0 0);
+}
+.viz.is-live .ux-scan {
+  left: 100%;
+  opacity: 1;
+}
+/* En el recorrido horizontal el avance lo controla el scroll (estilo en línea) */
+.viz[data-scrub] .ux-final,
+.viz[data-scrub] .ux-scan {
+  transition: none;
+}
+
+/* Pulso de la luz de estado (diagnóstico, soporte) */
+@keyframes status-ping {
+  0% {
+    box-shadow: 0 0 0 0 currentColor;
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+}
+.status-dot {
+  animation: status-ping 2s ease-out 2;
+}
+
+/* Escaneo del dispositivo en el diagnóstico */
+@keyframes scan {
+  from {
+    transform: translateY(-55%);
+  }
+  to {
+    transform: translateY(55%);
+  }
+}
+.scan-line {
+  animation: scan 2.4s cubic-bezier(0.45, 0, 0.25, 1) 1 both;
+}
+
+/* Bloques que se despliegan (diagnóstico) */
+.reveal-rows {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--ease-out-expo);
+}
+.reveal-rows.is-open {
+  grid-template-rows: 1fr;
+}
+.reveal-rows > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ===================================================================== */
+/* Showcase: tarjetas que se apilan                                      */
+/* ===================================================================== */
+
+/* Todas las tarjetas son hermanas dentro de .stack-list: así cada una queda
+   fija mientras la siguiente sube y la cubre. La altura es un mínimo: si el
+   contenido necesita más (portátiles de 720–768 px de alto), la tarjeta crece
+   y se pega más arriba (--h la mide Showcase.jsx), así nunca se corta. */
+@media (min-width: 1024px) and (min-height: 700px) {
+  .stack-card {
+    position: sticky;
+    top: min(calc(96px + var(--i, 0) * 14px), calc(100svh - var(--h, 0px) - 16px));
+    min-height: min(calc(100svh - 150px), 720px);
+    margin-bottom: 14vh;
+  }
+  .stack-card > .stack-inner {
+    min-height: inherit;
+  }
+  .stack-cta {
+    margin-top: 6vh;
+  }
+}
+
+/* Firma gigante del footer */
+.footer-sign {
+  color: transparent;
+  background: linear-gradient(180deg, rgba(103, 232, 249, 0.13), rgba(37, 99, 235, 0.04) 55%, transparent 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 1px rgba(148, 178, 230, 0.16);
+}
+
+/* ===================================================================== */
+/* Movimiento reducido                                                   */
+/* ===================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .core .trace-signal,
+  .viz .flow-signal,
+  .flow-link::after,
+  .scan-line {
+    display: none;
+  }
+  .viz .bar {
+    transform: none;
+  }
+  .viz .row-in {
+    opacity: 1;
+  }
+  .ux-final {
+    clip-path: none;
+  }
+  .ux-scan {
+    display: none;
+  }
 }

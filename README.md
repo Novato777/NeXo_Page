@@ -1,6 +1,6 @@
 # NeXo · Landing Page
 
-Sitio web oficial de **NeXo** — desarrollo de **páginas web, sistemas a medida y automatizaciones** para negocios.
+Sitio web oficial de **NeXo** — desarrollo de **sistemas a medida, páginas web, automatizaciones e integraciones** para negocios, y **servicio técnico** de computadores e impresoras.
 
 > 🚀 *Impulsamos tu negocio al siguiente nivel.*
 
@@ -18,15 +18,14 @@ Sitio web oficial de **NeXo** — desarrollo de **páginas web, sistemas a medid
 
 ## ✨ Características
 
-- 🎴 **Navbar tipo Card Nav** con efecto glassmorphism
-- 🌌 **Fondo Hyperspeed** (WebGL) en el Hero, con difuminado al hacer scroll
-- 🧱 **Magic Bento** en Servicios (partículas + glow que sigue el cursor)
-- 🃏 **Card Swap** en Portafolio (carrusel 3D con navegación manual y automática)
-- 📝 **Scroll Reveal** en los títulos
-- 💬 **Formulario de contacto** que abre WhatsApp con el mensaje pre-llenado
-- 🔁 **Carrusel de tecnologías** en el footer
-- 🪄 Smooth scroll con **Lenis**
-- 📱 Diseño **responsive** (efectos pesados desactivados en móvil)
+- 🔌 **Núcleo NeXo en el Hero:** la marca sobre un chip, conectada por trazos de circuito a los módulos de un negocio, con eventos de automatización en vivo (con botón de pausa)
+- ↔️ **Servicios en recorrido horizontal** (escritorio): la sección queda fija y los 6 servicios avanzan de lado con el scroll; cada uno tiene su propia ilustración
+- 🩺 **Diagnóstico de servicio técnico** paso a paso (equipo, síntomas, detalles) que arma el mensaje de WhatsApp
+- 🧭 **Proceso** en línea de tiempo que se dibuja con el scroll
+- 🗂️ **Showcase de proyectos reales** con capturas en laptop y celular, en tarjetas que se apilan
+- 💬 **Formulario de contacto** con validación que abre WhatsApp con el mensaje listo
+- 📱 Diseño **responsive** pensado para celular (carruseles táctiles, menú a pantalla completa, botón flotante de contacto)
+- ♿ **Accesible:** navegación por teclado, foco visible, lectores de pantalla y soporte para movimiento reducido
 
 ---
 
@@ -36,16 +35,15 @@ Sitio web oficial de **NeXo** — desarrollo de **páginas web, sistemas a medid
 |-------------|-----|
 | ⚛️ **React + Vite** | Framework y bundler |
 | 🎨 **Tailwind CSS v4** | Estilos |
-| ✨ **GSAP** | Animaciones |
-| 🌌 **Three.js + Postprocessing** | Fondo Hyperspeed (WebGL) |
+| ✨ **GSAP** (ScrollTrigger, SplitText) | Animaciones y recorrido horizontal |
 | 🛟 **Lenis** | Smooth scroll |
-| 🔣 **React Icons** | Iconografía |
+| 🔣 **React Icons** | Iconografía de tecnologías |
 
 ---
 
 ## 📑 Secciones
 
-`Hero` · `Servicios` · `Portafolio` · `Contacto` · `Footer`
+`Hero` · `Servicios` · `Servicio técnico` · `Proceso` · `Proyectos` · `Contacto` · `Footer`
 
 ---
 
@@ -71,23 +69,34 @@ npm run preview
 
 ```
 src/
-├── components/      # Navbar, Hero, Servicios, Portafolio, Contacto, Footer y efectos
-├── data/
-│   ├── site.js      # Datos de contacto / marca (editar aquí)
-│   └── projects.js  # Proyectos del portafolio (agregar aquí)
-├── App.jsx          # Arma todas las secciones
-├── main.jsx
-└── index.css        # Paleta de marca y estilos globales
+├── components/
+│   ├── services/        # Servicios (recorrido horizontal) e ilustraciones
+│   ├── Navbar.jsx       # Barra superior y menú móvil
+│   ├── Hero.jsx         # Hero + NexoCore.jsx (núcleo animado)
+│   ├── TechDiagnostic.jsx
+│   ├── Process.jsx
+│   ├── Showcase.jsx     # Proyectos
+│   ├── Contact.jsx
+│   └── Footer.jsx
+├── data/                # ✏️ Contenido editable
+│   ├── site.js          # Contacto, horario y redes sociales
+│   ├── projects.js      # Proyectos del portafolio
+│   ├── services.js      # Servicios
+│   └── diagnostic.js    # Equipos y síntomas del diagnóstico
+├── lib/scroll.js        # Navegación, anclas y recorrido horizontal
+├── pages/Home.jsx       # Arma todas las secciones
+└── index.css            # Paleta de marca, tipografía y estilos globales
 ```
 
-> 💡 Para cambiar el teléfono, correo o agregar proyectos, edita los archivos en `src/data/`.
+> 💡 Para cambiar el teléfono, el correo o agregar redes sociales, edita `src/data/site.js`.
+> Para agregar un proyecto, copia un objeto en `src/data/projects.js` y guarda sus capturas en `public/img/projects/`.
 
 ---
 
 ## 🎨 Marca
 
-- **Colores:** grafito / azul noche + acento azul eléctrico → cian
-- **Tipografía:** Poppins
+- **Colores:** negro profundo y azul noche, con luz azul eléctrico → cian; secciones claras en porcelana
+- **Tipografía:** Archivo (titulares expandidos) y JetBrains Mono (lecturas del diagnóstico)
 
 ---
 

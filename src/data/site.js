@@ -6,7 +6,19 @@ export const site = {
   whatsappDisplay: "322 206 7870",
   email: "cardozobrayan334@gmail.com",
   location: "La Dorada, Caldas",
+  mapsUrl: "https://maps.google.com/?q=La+Dorada+Caldas",
+  //   = espacio que no se parte: "7:00 p. m." nunca queda dividido en dos líneas
+  hours: "Lunes a sábado, 8:00 a. m. – 7:00 p. m.",
   developer: "Brayan Cardozo",
+  // Redes sociales: pega la URL completa y aparecerán solas en el footer.
+  // Las vacías no se muestran.
+  social: {
+    instagram: "",
+    facebook: "",
+    tiktok: "",
+    linkedin: "",
+    github: "",
+  },
 }
 
 // Mensaje pre-cargado al abrir WhatsApp
@@ -29,3 +41,12 @@ export const techHelpWhatsAppLink = getWhatsAppLink(
   "Hola NeXo 👋, mi equipo está presentando problemas y quisiera orientación técnica para saber qué solución requiere."
 )
 
+// Opciones del formulario de contacto
+export const serviceOptions = [
+  "Página web",
+  "Sistema a medida",
+  "Automatización",
+  "Servicio técnico: Computador",
+  "Servicio técnico: Impresora",
+  "Otro / No estoy seguro",
+]

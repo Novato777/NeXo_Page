@@ -193,4 +193,171 @@ export function ChatIcon({ className = "h-5 w-5" }) {
   )
 }
 
+// ===== Íconos del rediseño 2026 =====
+function Stroke({ className, children, width = 1.8 }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      {children}
+    </svg>
+  )
+}
 
+export const GlobeIcon = ({ className = "h-5 w-5" }) => (
+  <Stroke className={className}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M3 12h18" />
+    <path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+  </Stroke>
+)
+
+export const CalendarIcon = ({ className = "h-5 w-5" }) => (
+  <Stroke className={className}>
+    <rect x="3" y="4.5" width="18" height="16" rx="2.5" />
+    <path d="M3 9.5h18M8 2.5v4M16 2.5v4" />
+    <path d="M8 14h3" />
+  </Stroke>
+)
+
+export const ReceiptIcon = ({ className = "h-5 w-5" }) => (
+  <Stroke className={className}>
+    <path d="M5 3h14v18l-2.5-1.6L14 21l-2-1.6L10 21l-2.5-1.6L5 21z" />
+    <path d="M9 8h6M9 12h6M9 16h3" />
+  </Stroke>
+)
+
+export const BoxIcon = ({ className = "h-5 w-5" }) => (
+  <Stroke className={className}>
+    <path d="m21 8-9-5-9 5 9 5 9-5Z" />
+    <path d="M3 8v8l9 5 9-5V8" />
+    <path d="M12 13v8" />
+  </Stroke>
+)
+
+export const ChartIcon = ({ className = "h-5 w-5" }) => (
+  <Stroke className={className}>
+    <path d="M3 3v18h18" />
+    <path d="m7 15 4-4 3 3 5-6" />
+  </Stroke>
+)
+
+export const CardIcon = ({ className = "h-5 w-5" }) => (
+  <Stroke className={className}>
+    <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
+    <path d="M2.5 10h19M6.5 15h4" />
+  </Stroke>
+)
+
+export const TableIcon = ({ className = "h-5 w-5" }) => (
+  <Stroke className={className}>
+    <rect x="3" y="3.5" width="18" height="17" rx="2.5" />
+    <path d="M3 9h18M3 14.5h18M9.5 9v11.5" />
+  </Stroke>
+)
+
+export const BracesIcon = ({ className = "h-5 w-5" }) => (
+  <Stroke className={className}>
+    <path d="M8 3H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1" />
+    <path d="M16 3h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1" />
+  </Stroke>
+)
+
+export const DatabaseIcon = ({ className = "h-5 w-5" }) => (
+  <Stroke className={className}>
+    <ellipse cx="12" cy="5.5" rx="8" ry="3" />
+    <path d="M4 5.5v13c0 1.66 3.58 3 8 3s8-1.34 8-3v-13" />
+    <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3" />
+  </Stroke>
+)
+
+export const SendIcon = ({ className = "h-5 w-5" }) => (
+  <Stroke className={className}>
+    <path d="m22 2-7 20-4-9-9-4Z" />
+    <path d="M22 2 11 13" />
+  </Stroke>
+)
+
+export const LayersIcon = ({ className = "h-5 w-5" }) => (
+  <Stroke className={className}>
+    <path d="m12 2 10 5-10 5L2 7l10-5Z" />
+    <path d="m2 17 10 5 10-5M2 12l10 5 10-5" />
+  </Stroke>
+)
+
+export const PulseIcon = ({ className = "h-5 w-5" }) => (
+  <Stroke className={className}>
+    <path d="M3 12h4l2.5-6 4 12L16 12h5" />
+  </Stroke>
+)
+
+export const BoltIcon = ({ className = "h-5 w-5" }) => (
+  <Stroke className={className}>
+    <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" />
+  </Stroke>
+)
+
+export const PlugIcon = ({ className = "h-5 w-5" }) => (
+  <Stroke className={className}>
+    <path d="M9 7V2M15 7V2" />
+    <path d="M6 7h12v4a6 6 0 0 1-12 0Z" />
+    <path d="M12 17v5" />
+  </Stroke>
+)
+
+export const PenIcon = ({ className = "h-5 w-5" }) => (
+  <Stroke className={className}>
+    <path d="M12 20h9" />
+    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+  </Stroke>
+)
+
+export const LifebuoyIcon = ({ className = "h-5 w-5" }) => (
+  <Stroke className={className}>
+    <circle cx="12" cy="12" r="9" />
+    <circle cx="12" cy="12" r="4" />
+    <path d="m4.9 4.9 4.3 4.3M14.8 14.8l4.3 4.3M14.8 9.2l4.3-4.3M4.9 19.1l4.3-4.3" />
+  </Stroke>
+)
+
+export const ArrowRightIcon = ({ className = "h-5 w-5" }) => (
+  <Stroke className={className} width={2}>
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </Stroke>
+)
+
+export const ArrowDownIcon = ({ className = "h-5 w-5" }) => (
+  <Stroke className={className} width={2}>
+    <path d="M12 5v14M6 13l6 6 6-6" />
+  </Stroke>
+)
+
+export const ArrowUpIcon = ({ className = "h-5 w-5" }) => (
+  <Stroke className={className} width={2}>
+    <path d="M12 19V5M6 11l6-6 6 6" />
+  </Stroke>
+)
+
+export const MenuIcon = ({ className = "h-5 w-5" }) => (
+  <Stroke className={className} width={2}>
+    <path d="M4 8h16M4 16h16" />
+  </Stroke>
+)
+
+export const CloseIcon = ({ className = "h-5 w-5" }) => (
+  <Stroke className={className} width={2}>
+    <path d="M6 6l12 12M18 6 6 18" />
+  </Stroke>
+)
+
+export const PauseIcon = ({ className = "h-5 w-5" }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <rect x="6.5" y="5" width="4" height="14" rx="1.2" />
+    <rect x="13.5" y="5" width="4" height="14" rx="1.2" />
+  </svg>
+)
+
+export const AlertIcon = ({ className = "h-5 w-5" }) => (
+  <Stroke className={className}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7.5v5.5M12 16.5h.01" />
+  </Stroke>
+)

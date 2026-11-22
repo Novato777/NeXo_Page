@@ -2,22 +2,26 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#060912" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05070d" />
+    <link rel="canonical" href="https://ne-xo-page.vercel.app/" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+
+    <title>NeXo · Desarrollo de software, páginas web y servicio técnico</title>
     <meta
       name="description"
-      content="NeXo — Desarrollo de software, páginas web a medida y servicio técnico especializado para computadores e impresoras. La Dorada, Caldas."
+      content="NeXo crea sistemas a medida, páginas web, automatizaciones e integraciones para negocios, y presta servicio técnico de computadores e impresoras en La Dorada, Caldas."
     />
-    <title>NeXo · Desarrollo de software, páginas web y servicio técnico</title>
 
     <!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
     <meta property="og:type" content="website" />
@@ -25,10 +29,12 @@
     <meta property="og:title" content="NeXo · Desarrollo de software, páginas web y servicio técnico" />
     <meta
       property="og:description"
-      content="Diseñamos páginas web, sistemas a medida y brindamos soporte técnico especializado para computadores e impresoras."
+      content="Sistemas a medida, páginas web, automatizaciones y servicio técnico para computadores e impresoras. Conoce los sistemas que ya tenemos en funcionamiento."
     />
     <meta property="og:url" content="https://ne-xo-page.vercel.app/" />
     <meta property="og:image" content="https://ne-xo-page.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="es_CO" />
 
     <!-- Twitter / X -->
@@ -36,9 +42,32 @@
     <meta name="twitter:title" content="NeXo · Desarrollo de software, páginas web y servicio técnico" />
     <meta
       name="twitter:description"
-      content="Diseñamos páginas web, sistemas a medida y brindamos soporte técnico especializado para computadores e impresoras."
+      content="Sistemas a medida, páginas web, automatizaciones y servicio técnico para computadores e impresoras."
     />
     <meta name="twitter:image" content="https://ne-xo-page.vercel.app/og.png" />
+
+    <!-- Datos estructurados (negocio local) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "NeXo",
+        "description": "Desarrollo de software a medida, páginas web, automatizaciones, integraciones y servicio técnico de computadores e impresoras.",
+        "url": "https://ne-xo-page.vercel.app/",
+        "logo": "https://ne-xo-page.vercel.app/logo.png",
+        "image": "https://ne-xo-page.vercel.app/og.png",
+        "telephone": "+57 322 206 7870",
+        "email": "cardozobrayan334@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "La Dorada",
+          "addressRegion": "Caldas",
+          "addressCountry": "CO"
+        },
+        "areaServed": "CO",
+        "openingHours": "Mo-Sa 08:00-19:00"
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

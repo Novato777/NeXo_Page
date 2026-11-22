@@ -1,122 +1,151 @@
+import { useLayoutEffect, useRef } from "react"
+import { gsap } from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { SplitText } from "gsap/SplitText"
+import NexoCore from "./NexoCore"
 import { whatsappLink } from "../data/site"
-import { WhatsAppIcon, ArrowUpRightIcon, CheckIcon } from "./Icons"
+import { liveProjects } from "../data/projects"
+import { WhatsAppIcon, ArrowDownIcon, CheckIcon } from "./Icons"
 
-const pilares = [
-  { label: "Hecho a tu medida", href: null },
-  { label: "Entrega ágil", href: null },
-  { label: "Servicio técnico para PC e impresoras", href: "#servicio-tecnico" },
-]
-const stack = ["React", "Node.js", "PostgreSQL", "Tailwind", "Vercel"]
+gsap.registerPlugin(ScrollTrigger, SplitText)
 
 export default function Hero() {
+  const rootRef = useRef(null)
+  const titleRef = useRef(null)
+
+  useLayoutEffect(() => {
+    const root = rootRef.current
+    const q = gsap.utils.selector(root)
+    const mm = gsap.matchMedia()
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // Titular: cada línea sube desde una máscara
+      const split = SplitText.create(titleRef.current, {
+        type: "lines",
+        mask: "lines",
+        linesClass: "hero-line",
+        autoSplit: true,
+        onSplit: (self) =>
+          gsap.from(self.lines, {
+            yPercent: 110,
+            duration: 1.15,
+            stagger: 0.09,
+            ease: "expo.out",
+            delay: 0.15,
+          }),
+      })
+
+      gsap.from(q(".hero-in"), {
+        opacity: 0,
+        y: 18,
+        duration: 0.9,
+        stagger: 0.08,
+        ease: "expo.out",
+        delay: 0.55,
+      })
+
+      // Salida suave al hacer scroll
+      gsap.to(q(".hero-core"), {
+        yPercent: -9,
+        ease: "none",
+        scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true },
+      })
+      gsap.to(q(".hero-floor"), {
+        yPercent: 14,
+        opacity: 0.4,
+        ease: "none",
+        scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true },
+      })
+
+      return () => split.revert()
+    })
+    return () => mm.revert()
+  }, [])
+
   return (
     <section
+      ref={rootRef}
       id="inicio"
-      className="bg-mesh relative overflow-hidden bg-white pt-28 pb-16 sm:pt-36 sm:pb-24"
+      aria-labelledby="hero-title"
+      className="grain relative isolate overflow-hidden bg-void"
     >
-      {/* Fondo: rejilla enmascarada + blobs de color */}
-      <div className="pointer-events-none absolute inset-0">
-        <div
-          className="bg-grid absolute inset-0 opacity-70"
-          style={{ maskImage: "radial-gradient(ellipse 75% 60% at 50% 30%, black, transparent 78%)" }}
-        />
-        <div className="absolute left-[-8%] top-[6%] h-72 w-72 rounded-full bg-indigo-300/30 blur-3xl" />
-        <div className="absolute right-[-6%] top-[10%] h-80 w-80 rounded-full bg-cyan-300/30 blur-3xl" />
+      {/* Luz y piso */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute right-[-12%] top-[-18%] h-[85%] w-[70%] rounded-full bg-[radial-gradient(closest-side,rgba(37,99,235,0.32),rgba(124,92,255,0.10)_55%,transparent)] blur-2xl" />
+        <div className="absolute left-[-20%] top-[30%] h-[60%] w-[50%] rounded-full bg-[radial-gradient(closest-side,rgba(56,189,248,0.10),transparent)] blur-2xl" />
+        <div className="hero-floor grid-floor" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-void" />
       </div>
 
-      <div className="animate-fade-up relative mx-auto max-w-5xl px-6 text-center">
-        {/* Badge */}
-        <div className="flex justify-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-4 py-1.5 text-sm font-medium text-slate-600 shadow-sm backdrop-blur">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-amber-500" />
-            </span>
-            Desarrollo de software & servicio técnico
-          </span>
-        </div>
+      <div className="wrap grid min-h-[100svh] grid-cols-1 items-center gap-10 pb-10 pt-28 sm:gap-12 sm:pt-32 lg:grid-cols-12 lg:gap-6 lg:pb-20">
+        {/* Mensaje (centrado en celular y tablet) */}
+        <div className="head-center relative z-10 lg:col-span-6">
+          <h1
+            ref={titleRef}
+            id="hero-title"
+            className="t-display max-w-[14ch] text-[clamp(2.6rem,1.15rem+4.7vw,5.5rem)] text-snow"
+          >
+            Creamos el software que mueve tu negocio
+          </h1>
 
-        {/* Wordmark gigante */}
-        <div className="relative mt-8 flex justify-center">
-          <div className="brand-glow absolute inset-x-0 top-1/2 mx-auto h-40 w-[70%] -translate-y-1/2" />
-          <p className="relative text-[5.5rem] font-black leading-[0.85] tracking-tighter text-slate-900 sm:text-[9rem] lg:text-[11rem]">
-            Ne<span className="text-gradient-lg">X</span>o
+          <p className="hero-in t-lead mt-6 max-w-[560px] text-haze">
+            Sistemas a medida, páginas web, automatizaciones e integraciones para negocios que quieren crecer.
+            Y servicio técnico para tus computadores e impresoras, para que nada se detenga.
           </p>
-        </div>
 
-        {/* Tagline (h1 para SEO) */}
-        <h1 className="mt-6 text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl">
-          Software que <span className="text-gradient-lg">impulsa</span> tu negocio
-        </h1>
+          <div className="hero-in mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:justify-center lg:justify-start">
+            <a href={whatsappLink} target="_blank" rel="noreferrer" className="btn btn-primary">
+              <WhatsAppIcon className="h-5 w-5 shrink-0" />
+              Cotizar mi proyecto
+            </a>
+            <a href="#portafolio" className="btn btn-ghost">
+              Ver sistemas en funcionamiento
+            </a>
+          </div>
 
-        <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
-          Diseñamos y desarrollamos{" "}
-          <strong className="font-semibold text-slate-900">páginas web</strong>,{" "}
-          <strong className="font-semibold text-slate-900">sistemas a medida</strong> y{" "}
-          <strong className="font-semibold text-slate-900">automatizaciones</strong>. Además, respaldamos tu operación con{" "}
-          <a
-            href="#servicio-tecnico"
-            className="font-semibold text-nexo-blue underline decoration-nexo-blue/30 underline-offset-4 transition-colors hover:text-nexo-indigo hover:decoration-nexo-indigo"
-          >
-            servicio técnico especializado
-          </a>.
-        </p>
+          <ul className="hero-in mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[0.95rem] text-haze lg:justify-start">
+            <li className="inline-flex items-center gap-2">
+              <CheckIcon className="h-4 w-4 text-signal" />
+              Primera asesoría gratis
+            </li>
+            <li className="inline-flex items-center gap-2">
+              <CheckIcon className="h-4 w-4 text-signal" />
+              Te respondemos por WhatsApp
+            </li>
+          </ul>
 
-        {/* CTAs */}
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <a
-            href={whatsappLink}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-nexo-indigo via-nexo-blue to-nexo-cyan px-8 py-4 text-base font-semibold text-white shadow-xl shadow-blue-500/25 transition-transform hover:scale-[1.03] sm:w-auto"
-          >
-            <WhatsAppIcon className="h-5 w-5" />
-            Hablemos de tu proyecto
-          </a>
-          <a
-            href="#portafolio"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-slate-300 bg-white/70 px-8 py-4 text-base font-semibold text-slate-800 backdrop-blur transition-colors hover:border-slate-400 hover:bg-white sm:w-auto"
-          >
-            Ver portafolio
-            <ArrowUpRightIcon className="h-4 w-4" />
-          </a>
-        </div>
-
-        {/* Pilares */}
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-2.5">
-          {pilares.map((p) => {
-            const isLink = Boolean(p.href)
-            const Tag = isLink ? "a" : "span"
-            return (
-              <Tag
-                key={p.label}
-                href={p.href}
-                className={`inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/70 px-4 py-2 text-sm font-medium text-slate-700 shadow-sm backdrop-blur transition-all ${
-                  isLink
-                    ? "hover:-translate-y-0.5 hover:border-nexo-blue/40 hover:bg-white hover:text-nexo-blue"
-                    : ""
-                }`}
-              >
-                <CheckIcon className="h-4 w-4 text-nexo-blue" />
-                {p.label}
-              </Tag>
-            )
-          })}
-        </div>
-
-        {/* Stack tecnológico */}
-        <div className="mt-12 flex flex-col items-center gap-3">
-          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-slate-400">
-            Construido con tecnología moderna
-          </span>
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-            {stack.map((t) => (
-              <span key={t} className="text-sm font-bold text-slate-400 transition-colors hover:text-slate-700">
-                {t}
-              </span>
-            ))}
+          {/* Prueba real */}
+          <div className="hero-in mt-10 border-t border-white/[0.08] pt-6 lg:mt-14">
+            <p className="text-[0.88rem] font-medium text-dim">Sistemas nuestros en producción</p>
+            <ul className="mt-3 flex flex-wrap justify-center gap-2 lg:justify-start">
+              {liveProjects.map((p) => (
+                <li key={p.id}>
+                  <a
+                    href={`#proyecto-${p.id}`}
+                    translate="no"
+                    className="inline-flex min-h-11 items-center gap-2.5 rounded-full border border-white/[0.09] bg-white/[0.025] px-4 text-[0.92rem] font-semibold text-snow transition-colors hover:border-white/25 hover:bg-white/[0.06] lg:min-h-10 lg:px-3.5"
+                  >
+                    <span aria-hidden="true" className="h-2 w-2 rounded-full" style={{ background: p.glow, boxShadow: `0 0 12px ${p.glow}` }} />
+                    {p.title.replace("Sistema ", "")}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
+
+        {/* Núcleo */}
+        <div className="hero-core relative mx-auto w-full max-w-[540px] lg:col-span-6 lg:max-w-none">
+          <NexoCore />
+        </div>
+      </div>
+
+      {/* Indicador de scroll (escritorio) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-6 hidden justify-center lg:flex">
+        <span className="hero-in flex items-center gap-2 text-[0.8rem] font-medium text-dim">
+          <ArrowDownIcon className="h-4 w-4 text-signal/70" />
+          Desliza para explorar
+        </span>
       </div>
     </section>
   )
