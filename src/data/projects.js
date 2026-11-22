@@ -39,15 +39,15 @@ export const projects = [
     accent: "from-red-700 to-amber-500",
   },
   {
-    id: "systempro",
-    title: "SystemPro",
-    category: "Software de gestión",
+    id: "hoventra",
+    title: "Hoventra",
+    category: "Software de gestión hotelera",
     description:
-      "Software desarrollado 100% a medida para unificar la gestión de múltiples negocios familiares en un solo lugar (hotel, restaurante y ventas). Diseñamos soluciones personalizadas según las necesidades de cada cliente.",
+      "Todo tu hotel. Una sola plataforma. Software para la gestión integral de hoteles, desarrollado a medida para centralizar la operación de tu negocio en un solo lugar.",
     tags: ["React", "Node.js", "Express", "PostgreSQL", "Tailwind CSS"],
-    link: "https://sistema-mam.vercel.app/",
-    domain: "sistema-mam.vercel.app",
-    image: screenshotUrl("https://sistema-mam.vercel.app/"),
+    link: "https://hoventra.vercel.app/",
+    domain: "hoventra.vercel.app",
+    image: screenshotUrl("https://hoventra.vercel.app/"),
     accent: "from-purple-600 to-indigo-600",
   },
   {
