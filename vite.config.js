@@ -10,8 +10,7 @@ export default defineConfig({
       output: {
         // Separa librerías en chunks propios (mejor caché entre despliegues)
         manualChunks: {
-          gsap: ["gsap"],
-          vendor: ["react", "react-dom", "react-router-dom", "lenis"],
+          vendor: ["react", "react-dom", "react-router-dom"],
         },
       },
     },

@@ -1,5 +1,3 @@
-import { useId } from "react"
-
 // Marca NeXo en SVG, trazada con la geometría de public/logo.png:
 // rombo superior, dos corchetes "> <" que forman la X, un chevrón inferior
 // y nodos en las puntas (como un circuito).
@@ -41,8 +39,8 @@ export function MarkGradient({ id }) {
   )
 }
 
+// Monocromática: toma el color del texto (currentColor).
 export default function NexoMark({ className = "h-8 w-auto", strokeWidth = 9, title }) {
-  const gid = useId().replace(/:/g, "")
   return (
     <svg
       viewBox={MARK_VIEWBOX}
@@ -51,10 +49,7 @@ export default function NexoMark({ className = "h-8 w-auto", strokeWidth = 9, ti
       aria-label={title}
       aria-hidden={title ? undefined : "true"}
     >
-      <defs>
-        <MarkGradient id={`mark-${gid}`} />
-      </defs>
-      <NexoMarkPaths stroke={`url(#mark-${gid})`} strokeWidth={strokeWidth} />
+      <NexoMarkPaths stroke="currentColor" strokeWidth={strokeWidth} />
     </svg>
   )
 }

@@ -1,151 +1,186 @@
-import { useLayoutEffect, useRef } from "react"
-import { gsap } from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { SplitText } from "gsap/SplitText"
-import NexoCore from "./NexoCore"
-import { whatsappLink } from "../data/site"
+import { useEffect, useId, useState } from "react"
+import { getWhatsAppLink, site } from "../data/site"
 import { liveProjects } from "../data/projects"
-import { WhatsAppIcon, ArrowDownIcon, CheckIcon } from "./Icons"
+import { WhatsAppIcon, ArrowUpRightIcon, ArrowDownIcon } from "./Icons"
+import { REDUCED_QUERY } from "../lib/scroll"
 
-gsap.registerPlugin(ScrollTrigger, SplitText)
+// Sectores reales para los que ya hemos construido (y algunos más)
+const SECTORS = ["barbería", "hotel", "carnicería", "tienda", "empresa"]
 
-export default function Hero() {
-  const rootRef = useRef(null)
-  const titleRef = useRef(null)
+const NEEDS = ["Sistema a medida", "Página web", "Automatización", "Integraciones", "Servicio técnico"]
 
-  useLayoutEffect(() => {
-    const root = rootRef.current
-    const q = gsap.utils.selector(root)
-    const mm = gsap.matchMedia()
-
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      // Titular: cada línea sube desde una máscara
-      const split = SplitText.create(titleRef.current, {
-        type: "lines",
-        mask: "lines",
-        linesClass: "hero-line",
-        autoSplit: true,
-        onSplit: (self) =>
-          gsap.from(self.lines, {
-            yPercent: 110,
-            duration: 1.15,
-            stagger: 0.09,
-            ease: "expo.out",
-            delay: 0.15,
-          }),
-      })
-
-      gsap.from(q(".hero-in"), {
-        opacity: 0,
-        y: 18,
-        duration: 0.9,
-        stagger: 0.08,
-        ease: "expo.out",
-        delay: 0.55,
-      })
-
-      // Salida suave al hacer scroll
-      gsap.to(q(".hero-core"), {
-        yPercent: -9,
-        ease: "none",
-        scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true },
-      })
-      gsap.to(q(".hero-floor"), {
-        yPercent: 14,
-        opacity: 0.4,
-        ease: "none",
-        scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true },
-      })
-
-      return () => split.revert()
-    })
-    return () => mm.revert()
+function Rotor() {
+  const [i, setI] = useState(0)
+  useEffect(() => {
+    if (window.matchMedia(REDUCED_QUERY).matches) return
+    const id = setInterval(() => setI((n) => (n + 1) % SECTORS.length), 2400)
+    return () => clearInterval(id)
   }, [])
+  return (
+    <span className="rotor text-signal-deep" aria-hidden="true">
+      {SECTORS.map((s, n) => (
+        <span key={s} className={n === i ? "is-on" : n === (i - 1 + SECTORS.length) % SECTORS.length ? "is-off" : ""}>
+          {s}.
+        </span>
+      ))}
+    </span>
+  )
+}
+
+// Número de la "orden": fecha de hoy, para que la ficha se sienta real
+const today = new Date()
+const orderNo = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}${String(today.getDate()).padStart(2, "0")}`
+
+function QuickQuote() {
+  const id = useId()
+  const [needs, setNeeds] = useState(["Sistema a medida"])
+  const [business, setBusiness] = useState("")
+
+  const toggle = (n) => setNeeds((l) => (l.includes(n) ? l.filter((x) => x !== n) : [...l, n]))
+
+  const message =
+    `Hola NeXo, quiero una cotización.` +
+    (business.trim() ? `\n*Negocio:* ${business.trim()}` : "") +
+    (needs.length ? `\n*Necesito:* ${needs.join(", ")}` : "")
 
   return (
-    <section
-      ref={rootRef}
-      id="inicio"
-      aria-labelledby="hero-title"
-      className="grain relative isolate overflow-hidden bg-void"
+    <form
+      onSubmit={(e) => {
+        e.preventDefault()
+        window.open(getWhatsAppLink(message), "_blank", "noopener")
+      }}
+      aria-labelledby={`${id}-t`}
+      className="relative mr-1.5 rounded-[4px] border border-ink bg-card shadow-[6px_6px_0_0_var(--color-ink)] sm:mr-0 sm:shadow-[10px_10px_0_0_var(--color-ink)]"
     >
-      {/* Luz y piso */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute right-[-12%] top-[-18%] h-[85%] w-[70%] rounded-full bg-[radial-gradient(closest-side,rgba(37,99,235,0.32),rgba(124,92,255,0.10)_55%,transparent)] blur-2xl" />
-        <div className="absolute left-[-20%] top-[30%] h-[60%] w-[50%] rounded-full bg-[radial-gradient(closest-side,rgba(56,189,248,0.10),transparent)] blur-2xl" />
-        <div className="hero-floor grid-floor" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-void" />
+      <div className="flex items-center justify-between border-b border-ink px-5 py-3">
+        <p id={`${id}-t`} className="t-mono font-medium">
+          Cotización rápida
+        </p>
+        <p className="t-mono text-mute">N.º {orderNo}</p>
       </div>
 
-      <div className="wrap grid min-h-[100svh] grid-cols-1 items-center gap-10 pb-10 pt-28 sm:gap-12 sm:pt-32 lg:grid-cols-12 lg:gap-6 lg:pb-20">
-        {/* Mensaje (centrado en celular y tablet) */}
-        <div className="head-center relative z-10 lg:col-span-6">
-          <h1
-            ref={titleRef}
-            id="hero-title"
-            className="t-display max-w-[14ch] text-[clamp(2.6rem,1.15rem+4.7vw,5.5rem)] text-snow"
-          >
-            Creamos el software que mueve tu negocio
-          </h1>
+      <div className="grid gap-6 p-4 min-[380px]:p-5 sm:p-6">
+        <fieldset>
+          <legend className="text-[0.95rem] font-medium">
+            <span className="t-mono mr-2 text-signal-deep">A</span>¿Qué necesitas?
+          </legend>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {NEEDS.map((n) => (
+              <label key={n} className="chip">
+                <input type="checkbox" className="sr-only" checked={needs.includes(n)} onChange={() => toggle(n)} />
+                {n}
+              </label>
+            ))}
+          </div>
+        </fieldset>
 
-          <p className="hero-in t-lead mt-6 max-w-[560px] text-haze">
-            Sistemas a medida, páginas web, automatizaciones e integraciones para negocios que quieren crecer.
-            Y servicio técnico para tus computadores e impresoras, para que nada se detenga.
+        <div>
+          <label htmlFor={`${id}-b`} className="text-[0.95rem] font-medium">
+            <span className="t-mono mr-2 text-signal-deep">B</span>¿Cuál es tu negocio?{" "}
+            <span className="text-mute">(opcional)</span>
+          </label>
+          <input
+            id={`${id}-b`}
+            value={business}
+            onChange={(e) => setBusiness(e.target.value)}
+            maxLength={80}
+            autoComplete="organization"
+            placeholder="Ej: Barbería El Clásico…"
+            className="field mt-3"
+          />
+        </div>
+
+        <button type="submit" className="btn btn-ink w-full">
+          <WhatsAppIcon className="h-5 w-5" />
+          Pedir cotización por WhatsApp
+        </button>
+        <p className="-mt-3 text-center text-[0.85rem] text-mute">Primera asesoría gratis · sin compromiso</p>
+      </div>
+    </form>
+  )
+}
+
+export default function Hero() {
+  return (
+    <section id="inicio" aria-labelledby="hero-title" className="relative pt-16">
+      <div aria-hidden="true" className="grid-paper pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_30%,transparent)]" />
+
+      <div className="wrap relative grid gap-10 pb-12 pt-8 sm:gap-12 sm:pb-14 sm:pt-16 lg:grid-cols-12 lg:gap-10 lg:pb-20 lg:pt-20">
+        <div className="lg:col-span-7 xl:col-span-7">
+          <p className="rubric text-mute" data-reveal>
+            Estudio de software · {site.location}
           </p>
 
-          <div className="hero-in mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:justify-center lg:justify-start">
-            <a href={whatsappLink} target="_blank" rel="noreferrer" className="btn btn-primary">
-              <WhatsAppIcon className="h-5 w-5 shrink-0" />
-              Cotizar mi proyecto
-            </a>
-            <a href="#portafolio" className="btn btn-ghost">
-              Ver sistemas en funcionamiento
-            </a>
-          </div>
+          <h1 id="hero-title" className="t-display mt-6 text-[clamp(2.7rem,1.2rem+7.4vw,7.4rem)] sm:mt-8" data-reveal style={{ "--d": 1 }}>
+            Software hecho a la medida de tu{" "}
+            <span className="block">
+              <Rotor />
+            </span>
+            <span className="sr-only">negocio.</span>
+          </h1>
 
-          <ul className="hero-in mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[0.95rem] text-haze lg:justify-start">
-            <li className="inline-flex items-center gap-2">
-              <CheckIcon className="h-4 w-4 text-signal" />
-              Primera asesoría gratis
-            </li>
-            <li className="inline-flex items-center gap-2">
-              <CheckIcon className="h-4 w-4 text-signal" />
-              Te respondemos por WhatsApp
-            </li>
-          </ul>
+          <p className="t-lead mt-6 max-w-[52ch] text-mute sm:mt-8" data-reveal style={{ "--d": 2 }}>
+            Diseñamos y programamos <span className="text-ink">sistemas de gestión, páginas web y automatizaciones</span>{" "}
+            para negocios reales. Y si tu computador o impresora falla, también lo dejamos funcionando.
+          </p>
 
-          {/* Prueba real */}
-          <div className="hero-in mt-10 border-t border-white/[0.08] pt-6 lg:mt-14">
-            <p className="text-[0.88rem] font-medium text-dim">Sistemas nuestros en producción</p>
-            <ul className="mt-3 flex flex-wrap justify-center gap-2 lg:justify-start">
-              {liveProjects.map((p) => (
-                <li key={p.id}>
-                  <a
-                    href={`#proyecto-${p.id}`}
-                    translate="no"
-                    className="inline-flex min-h-11 items-center gap-2.5 rounded-full border border-white/[0.09] bg-white/[0.025] px-4 text-[0.92rem] font-semibold text-snow transition-colors hover:border-white/25 hover:bg-white/[0.06] lg:min-h-10 lg:px-3.5"
-                  >
-                    <span aria-hidden="true" className="h-2 w-2 rounded-full" style={{ background: p.glow, boxShadow: `0 0 12px ${p.glow}` }} />
-                    {p.title.replace("Sistema ", "")}
-                  </a>
-                </li>
-              ))}
-            </ul>
+          <div className="mt-8 flex flex-col gap-2 sm:mt-10 sm:flex-row sm:items-center sm:gap-3" data-reveal style={{ "--d": 3 }}>
+            <a href="#portafolio" className="btn btn-line">
+              Ver proyectos en producción
+              <ArrowDownIcon className="h-4 w-4" />
+            </a>
+            <a href="#servicio-tecnico" className="link inline-flex min-h-11 items-center justify-center px-2 text-[0.98rem] text-ink-2">
+              Necesito servicio técnico
+            </a>
           </div>
         </div>
 
-        {/* Núcleo */}
-        <div className="hero-core relative mx-auto w-full max-w-[540px] lg:col-span-6 lg:max-w-none">
-          <NexoCore />
+        <div className="lg:col-span-5 lg:pl-4 xl:pl-10" data-reveal style={{ "--d": 2 }}>
+          <QuickQuote />
         </div>
       </div>
 
-      {/* Indicador de scroll (escritorio) */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-6 hidden justify-center lg:flex">
-        <span className="hero-in flex items-center gap-2 text-[0.8rem] font-medium text-dim">
-          <ArrowDownIcon className="h-4 w-4 text-signal/70" />
-          Desliza para explorar
-        </span>
+      {/* Prueba: sistemas funcionando hoy */}
+      <div className="relative border-y border-line bg-paper">
+        <div className="wrap grid lg:grid-cols-12">
+          <div className="flex items-center justify-between gap-3 border-line py-4 lg:col-span-3 lg:border-r lg:py-0">
+            <p className="t-mono flex items-center gap-3 text-mute">
+              <span className="text-[1.6rem] font-medium text-ink">{String(liveProjects.length).padStart(2, "0")}</span>
+              <span>
+                sistemas en
+                <br /> producción hoy
+              </span>
+            </p>
+            <span aria-hidden="true" className="t-mono text-mute lg:hidden">
+              Desliza &rarr;
+            </span>
+          </div>
+          <ul className="-mx-[clamp(1.15rem,4vw,3rem)] flex snap-x snap-mandatory overflow-x-auto border-t border-line px-[clamp(1.15rem,4vw,3rem)] lg:col-span-9 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:border-t-0 lg:px-0 [scrollbar-width:none]">
+            {liveProjects.map((p) => (
+              <li key={p.id} className="w-[78%] shrink-0 snap-start border-r border-line last:border-r-0 sm:w-[40%] lg:w-auto">
+                <a href={p.link} target="_blank" rel="noreferrer" className="group flex h-full flex-col gap-3 p-4 transition-colors hover:bg-card lg:p-5">
+                  <span className="relative block aspect-[16/10] overflow-hidden rounded-[3px] border border-line bg-paper-2">
+                    <img
+                      src={p.images.desktop}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                    />
+                  </span>
+                  <span className="flex items-start justify-between gap-2">
+                    <span>
+                      <span className="block font-medium leading-tight">{p.title}</span>
+                      <span className="t-mono mt-1 block text-mute">{p.sector}</span>
+                    </span>
+                    <ArrowUpRightIcon className="mt-0.5 h-4 w-4 shrink-0 text-mute transition-colors group-hover:text-signal-deep" />
+                  </span>
+                  <span className="sr-only">(abre {p.domain} en una pestaña nueva)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   )

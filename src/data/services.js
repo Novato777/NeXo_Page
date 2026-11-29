@@ -1,11 +1,11 @@
-// Servicios de software de NeXo (sección horizontal).
-// `visual` elige la ilustración del panel (ver components/services/ServiceVisuals.jsx).
-// `size` controla el ancho del panel en el recorrido horizontal de escritorio.
+// Servicios de software de NeXo (lista de la sección "Servicios").
 // `short` es el nombre corto (footer, índice).
+// `option` es la opción que se preselecciona en el formulario de contacto.
 
 export const services = [
   {
     id: "servicio-software",
+    option: "Sistema a medida",
     short: "Sistemas a medida",
     visual: "dashboard",
     size: "xl",
@@ -18,6 +18,7 @@ export const services = [
   },
   {
     id: "servicio-web",
+    option: "Página web",
     short: "Páginas web",
     visual: "web",
     size: "lg",
@@ -29,6 +30,7 @@ export const services = [
   },
   {
     id: "servicio-automatizaciones",
+    option: "Automatización",
     short: "Automatizaciones",
     visual: "flow",
     size: "md",
@@ -40,6 +42,7 @@ export const services = [
   },
   {
     id: "servicio-integraciones",
+    option: "Integraciones",
     short: "Integraciones",
     visual: "hub",
     size: "md",
@@ -51,6 +54,7 @@ export const services = [
   },
   {
     id: "servicio-uxui",
+    option: "Diseño UI/UX",
     short: "Diseño UI/UX",
     visual: "ux",
     size: "lg",
@@ -62,12 +66,13 @@ export const services = [
   },
   {
     id: "servicio-soporte",
+    option: "Soporte y mantenimiento",
     short: "Soporte continuo",
     visual: "monitor",
     size: "md",
     kicker: "Soporte continuo",
     // ­ = guion opcional: solo aparece si la palabra no cabe (pantallas muy angostas)
-    title: "Acompaña­miento después de entregar",
+    title: "Acompañamiento después de entregar",
     lead: "Mantenimiento, optimización y acompañamiento.",
     text: "Actualizaciones, mejoras y acompañamiento después de entregar.",
     points: ["Mejoras y actualizaciones", "Copias de seguridad", "Atención por WhatsApp"],

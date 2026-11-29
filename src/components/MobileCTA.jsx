@@ -43,7 +43,7 @@ export default function MobileCTA() {
         href={whatsappLink}
         target="_blank"
         rel="noreferrer"
-        className="btn btn-primary min-h-[52px] gap-2 px-5 text-[0.95rem] shadow-[0_14px_34px_-10px_rgba(37,99,235,0.95),0_0_0_1px_rgba(255,255,255,0.1)]"
+        className="btn btn-ink min-h-[52px] gap-2 px-5 text-[0.95rem] shadow-[4px_4px_0_0_var(--color-signal)]"
       >
         <WhatsAppIcon className="h-5 w-5 shrink-0" />
         Cotizar<span className="sr-only"> por WhatsApp</span>

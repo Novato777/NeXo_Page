@@ -43,10 +43,17 @@ export const techHelpWhatsAppLink = getWhatsAppLink(
 
 // Opciones del formulario de contacto
 export const serviceOptions = [
-  "Página web",
   "Sistema a medida",
+  "Página web",
   "Automatización",
+  "Integraciones",
+  "Diseño UI/UX",
+  "Soporte y mantenimiento",
   "Servicio técnico: Computador",
   "Servicio técnico: Impresora",
   "Otro / No estoy seguro",
 ]
+
+// Horario de atención (hora de Colombia). Lo usa el indicador "Abierto ahora".
+// day: 0 = domingo … 6 = sábado
+export const openingHours = { days: [1, 2, 3, 4, 5, 6], open: 8, close: 19, timeZone: "America/Bogota" }
