@@ -115,6 +115,30 @@ export const projects = [
     accent: "from-slate-700 to-emerald-500",
   },
   {
+    id: "mi-fabrica",
+    title: "Mi Fábrica",
+    category: "Sistema de ventas, pedidos e inventario",
+    sector: "Fábricas",
+    problem:
+      "Pedidos que llegan sueltos por WhatsApp, inventario de insumos a ojo y sin saber con claridad si el negocio está ganando.",
+    description:
+      "Tu fábrica y tu tienda, en un solo lugar. Un sistema para fábricas de carne de hamburguesa: recibe pedidos en línea y lleva el control de ventas, inventario, clientes y dinero desde el celular.",
+    highlights: [
+      "Tienda en línea con pedidos por WhatsApp",
+      "Pedidos, caja e inventario con alertas de insumos",
+      "Ganancias, deudas y pronóstico de ventas",
+    ],
+    tags: ["React", "Tailwind CSS", "Node.js", "PWA"],
+    link: "https://yuri-system-theta.vercel.app/",
+    domain: "yuri-system-theta.vercel.app",
+    images: {
+      desktop: "/img/projects/mi-fabrica-desktop.webp",
+      mobile: "/img/projects/mi-fabrica-mobile.webp",
+    },
+    glow: "#e8590c",
+    accent: "from-orange-600 to-stone-900",
+  },
+  {
     id: "tu-negocio",
     title: "Tu negocio aquí",
     category: "Tu próximo proyecto",

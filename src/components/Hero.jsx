@@ -143,7 +143,7 @@ export default function Hero() {
       {/* Prueba: sistemas funcionando hoy */}
       <div className="relative border-y border-line bg-paper">
         <div className="wrap grid lg:grid-cols-12">
-          <div className="flex items-center justify-between gap-3 border-line py-4 lg:col-span-3 lg:border-r lg:py-0">
+          <div className="flex items-center justify-between gap-3 border-line py-4 lg:col-span-2 lg:border-r lg:pr-4 lg:py-0">
             <p className="t-mono flex items-center gap-3 text-mute">
               <span className="text-[1.6rem] font-medium text-ink">{String(liveProjects.length).padStart(2, "0")}</span>
               <span>
@@ -155,7 +155,7 @@ export default function Hero() {
               Desliza &rarr;
             </span>
           </div>
-          <ul className="-mx-[clamp(1.15rem,4vw,3rem)] flex snap-x snap-mandatory overflow-x-auto border-t border-line px-[clamp(1.15rem,4vw,3rem)] lg:col-span-9 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:border-t-0 lg:px-0 [scrollbar-width:none]">
+          <ul className="-mx-[clamp(1.15rem,4vw,3rem)] flex snap-x snap-mandatory overflow-x-auto border-t border-line px-[clamp(1.15rem,4vw,3rem)] lg:col-span-10 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:border-t-0 lg:px-0 [scrollbar-width:none]">
             {liveProjects.map((p) => (
               <li key={p.id} className="w-[78%] shrink-0 snap-start border-r border-line last:border-r-0 sm:w-[40%] lg:w-auto">
                 <a href={p.link} target="_blank" rel="noreferrer" className="group flex h-full flex-col gap-3 p-4 transition-colors hover:bg-card lg:p-5">
