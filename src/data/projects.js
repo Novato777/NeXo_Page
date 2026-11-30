@@ -84,8 +84,8 @@ export const projects = [
     link: "https://hoventra.vercel.app/",
     domain: "hoventra.vercel.app",
     images: {
-      desktop: "/img/projects/hoventra-desktop.webp",
-      mobile: "/img/projects/hoventra-mobile.webp",
+      desktop: "/img/projects/hoventra-desktop.webp?v=2",
+      mobile: "/img/projects/hoventra-mobile.webp?v=2",
     },
     glow: "#1d5bd6",
     accent: "from-purple-600 to-indigo-600",
@@ -132,8 +132,8 @@ export const projects = [
     link: "https://yuri-system-theta.vercel.app/",
     domain: "yuri-system-theta.vercel.app",
     images: {
-      desktop: "/img/projects/mi-fabrica-desktop.webp",
-      mobile: "/img/projects/mi-fabrica-mobile.webp",
+      desktop: "/img/projects/mi-fabrica-desktop.webp?v=2",
+      mobile: "/img/projects/mi-fabrica-mobile.webp?v=2",
     },
     glow: "#2563eb",
     accent: "from-blue-600 to-slate-900",
