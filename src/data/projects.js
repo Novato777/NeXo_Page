@@ -87,7 +87,7 @@ export const projects = [
       desktop: "/img/projects/hoventra-desktop.webp",
       mobile: "/img/projects/hoventra-mobile.webp",
     },
-    glow: "#7c5cff",
+    glow: "#1d5bd6",
     accent: "from-purple-600 to-indigo-600",
   },
   {
@@ -135,8 +135,8 @@ export const projects = [
       desktop: "/img/projects/mi-fabrica-desktop.webp",
       mobile: "/img/projects/mi-fabrica-mobile.webp",
     },
-    glow: "#e8590c",
-    accent: "from-orange-600 to-stone-900",
+    glow: "#2563eb",
+    accent: "from-blue-600 to-slate-900",
   },
   {
     id: "tu-negocio",
