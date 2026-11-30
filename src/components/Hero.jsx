@@ -1,7 +1,8 @@
 import { useEffect, useId, useState } from "react"
 import { getWhatsAppLink, site } from "../data/site"
 import { liveProjects } from "../data/projects"
-import { WhatsAppIcon, ArrowUpRightIcon, ArrowDownIcon } from "./Icons"
+import ProjectCarousel from "./ProjectCarousel"
+import { WhatsAppIcon, ArrowDownIcon } from "./Icons"
 import { REDUCED_QUERY } from "../lib/scroll"
 
 // Sectores reales para los que ya hemos construido (y algunos más)
@@ -152,34 +153,13 @@ export default function Hero() {
               </span>
             </p>
             <span aria-hidden="true" className="t-mono text-mute lg:hidden">
-              Desliza &rarr;
+              &larr; Arrastra &rarr;
             </span>
           </div>
-          <ul className="-mx-[clamp(1.15rem,4vw,3rem)] flex snap-x snap-mandatory overflow-x-auto border-t border-line px-[clamp(1.15rem,4vw,3rem)] lg:col-span-10 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:border-t-0 lg:px-0 [scrollbar-width:none]">
-            {liveProjects.map((p) => (
-              <li key={p.id} className="w-[78%] shrink-0 snap-start border-r border-line last:border-r-0 sm:w-[40%] lg:w-auto">
-                <a href={p.link} target="_blank" rel="noreferrer" className="group flex h-full flex-col gap-3 p-4 transition-colors hover:bg-card lg:p-5">
-                  <span className="relative block aspect-[16/10] overflow-hidden rounded-[3px] border border-line bg-paper-2">
-                    <img
-                      src={p.images.desktop}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-                    />
-                  </span>
-                  <span className="flex items-start justify-between gap-2">
-                    <span>
-                      <span className="block font-medium leading-tight">{p.title}</span>
-                      <span className="t-mono mt-1 block text-mute">{p.sector}</span>
-                    </span>
-                    <ArrowUpRightIcon className="mt-0.5 h-4 w-4 shrink-0 text-mute transition-colors group-hover:text-signal-deep" />
-                  </span>
-                  <span className="sr-only">(abre {p.domain} en una pestaña nueva)</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <ProjectCarousel
+            projects={liveProjects}
+            className="-mx-[clamp(1.15rem,4vw,3rem)] border-t border-line lg:col-span-10 lg:mx-0 lg:border-t-0"
+          />
         </div>
       </div>
     </section>
